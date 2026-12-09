@@ -15,8 +15,15 @@ set(LINUX_IO_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
 option(LINUX_IO_BUILD_TESTING "Build UniqueFd host tests" OFF)
 
-if(LINUX_IO_BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
+option(LINUX_IO_BUILD_IIO_ADC "Build the IIO ADC driver" ON)
+option(IIO_ADC_BUILD_TESTING "Build IIO ADC host tests" OFF)
+
+if((LINUX_IO_BUILD_TESTING OR IIO_ADC_BUILD_TESTING) AND NOT CMAKE_CROSSCOMPILING)
     enable_testing()
     add_subdirectory(unit_test)
     add_subdirectory(tests)
+endif()
+
+if(LINUX_IO_BUILD_IIO_ADC)
+    add_subdirectory(iio_adc)
 endif()

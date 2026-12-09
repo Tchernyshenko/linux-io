@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install compiler and CMake
+        run: sudo apt-get update && sudo apt-get install -y cmake g++
+
+      - name: Configure
+        run: |
+          cmake -S . -B build \
+            -DLINUX_IO_BUILD_TESTING=ON \
+            -DUART_BUILD_TESTING=ON \
+            -DCAN_BUILD_TESTING=ON \
+            -DGPIO_BUILD_TESTING=ON \
+            -DIIO_ADC_BUILD_TESTING=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

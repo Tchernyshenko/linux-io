@@ -15,8 +15,15 @@ set(LINUX_IO_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
 
 option(LINUX_IO_BUILD_TESTING "Build UniqueFd host tests" OFF)
 
-if(LINUX_IO_BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
+option(LINUX_IO_BUILD_CAN "Build the SocketCAN driver" ON)
+option(CAN_BUILD_TESTING "Build SocketCAN host tests" OFF)
+
+if((LINUX_IO_BUILD_TESTING OR CAN_BUILD_TESTING) AND NOT CMAKE_CROSSCOMPILING)
     enable_testing()
     add_subdirectory(unit_test)
     add_subdirectory(tests)
+endif()
+
+if(LINUX_IO_BUILD_CAN)
+    add_subdirectory(can)
 endif()

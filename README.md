@@ -1,6 +1,30 @@
 # linux-io
 
+C++17 userspace drivers for a Linux board: UART, SocketCAN, GPIO linehandle, and IIO ADC. Each one is a static library. The tree has no GB/T, Modbus, or MQTT.
+
 Драйверы платы на C++17. Четыре статические цели, без протокола GB/T, Modbus и MQTT.
+
+## Example
+
+Send one classic CAN frame on `can0`:
+
+```cpp
+#include "can/can_driver.hpp"
+
+linux_io::can::CanDriver can{linux_io::can::CanConfig{"can0"}};
+if (can.connect() != linux_io::can::CanResult::kOk) {
+    return 1;
+}
+
+linux_io::can::CanFrame frame;
+frame.id = 0x123;
+frame.dlc = 2;
+frame.data[0] = 0x10;
+frame.data[1] = 0x01;
+return can.send(frame) == linux_io::can::CanResult::kOk ? 0 : 1;
+```
+
+UART follows the same shape: `linux_io::uart::UartDriver` takes `UartConfig{"/dev/ttyS3", 115200}`, then `connect()` and `send()`.
 
 | Цель | Пространство | Заголовок |
 |---|---|---|

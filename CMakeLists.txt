@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.16)
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    project(linux-io
+        VERSION 0.1.0
+        DESCRIPTION "Board drivers: UART, SocketCAN, GPIO linehandle, IIO ADC"
+        LANGUAGES CXX
+    )
+    set(CMAKE_CXX_STANDARD 17)
+    set(CMAKE_CXX_STANDARD_REQUIRED ON)
+    set(CMAKE_CXX_EXTENSIONS OFF)
+endif()
+
+set(LINUX_IO_INCLUDE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+option(LINUX_IO_BUILD_TESTING "Build UniqueFd host tests" OFF)
+
+if(LINUX_IO_BUILD_TESTING AND NOT CMAKE_CROSSCOMPILING)
+    enable_testing()
+    add_subdirectory(unit_test)
+    add_subdirectory(tests)
+endif()
